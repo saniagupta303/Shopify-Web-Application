@@ -1,0 +1,55 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.ProductPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class ProductTest {
+
+    WebDriver driver;
+    ProductPage productPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        productPage = new ProductPage(driver);
+    }
+
+    @Test
+    public void verifyBuyNowRedirectToCheckout() {
+
+        try {
+            // Step 1: open store
+            productPage.openStore();
+
+            // Step 2: unlock store (password = thiedo)
+            productPage.unlockStore();
+
+            // Step 3: open product page
+            productPage.openProductPage();
+
+            // Step 4: click Buy It Now
+            productPage.clickBuyNow();
+
+            // Step 5: verify checkout redirect
+            assertTrue(
+                    productPage.getCurrentUrl().contains("checkout"),
+                    "User is NOT redirected to checkout page"
+            );
+
+        } catch (Exception e) {
+            ScreenshotUtil.capture(driver, "buy_now_failed");
+            throw e;
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        driver.quit();
+    }
+}

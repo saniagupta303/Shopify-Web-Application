@@ -1,0 +1,19 @@
+package test;
+
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+public class SampleTest {
+
+    @Test
+    public void testAddition() {
+        int a = 5;
+        int b = 3;
+        int result = a + b;
+
+        System.out.println("Result is: " + result);
+
+        // Assertion
+        assertEquals(8, result);
+    }
+}

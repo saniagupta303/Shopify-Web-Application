@@ -1,0 +1,73 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class ProductPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    private By passwordField = By.name("password");
+    private By submitButton = By.xpath("//button[@type='submit']");
+
+    // stable locator (Shopify best practice)
+    private By sleeveProduct = By.cssSelector("a[href*='sleeve-shirt']");
+
+    public void openCollectionPage() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/collections/all?page=1");
+    }
+
+    // 🔥 FIXED PASSWORD HANDLING
+    public void unlockStore() {
+
+        try {
+            WebElement pass = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(passwordField)
+            );
+
+            pass.clear();
+            pass.sendKeys("thiedo");
+
+            driver.findElement(submitButton).click();
+
+            // wait until password page disappears
+            wait.until(ExpectedConditions.not(
+                    ExpectedConditions.urlContains("password")
+            ));
+
+            // 🔥 important for Shopify
+            driver.navigate().refresh();
+
+        } catch (TimeoutException e) {
+            // already unlocked → ignore
+        }
+    }
+
+    // 🔥 FIXED PRODUCT CLICK
+    public void clickSleeveShirtProduct() {
+
+        // wait for product grid
+        wait.until(ExpectedConditions.presenceOfElementLocated(
+                By.cssSelector("a[href*='products']")
+        ));
+
+        WebElement product = wait.until(
+                ExpectedConditions.elementToBeClickable(sleeveProduct)
+        );
+
+        product.click();
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+}

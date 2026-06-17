@@ -1,0 +1,60 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class ProductPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    // Locators
+    private By passwordField = By.name("password");
+    private By submitButton = By.xpath("//button[@type='submit']");
+
+    private By sleeveShirtProduct = By.xpath(
+            "//a[contains(@href,'/products/sleeve-shirt') or contains(.,'Sleeve')]"
+    );
+
+    // Open page
+    public void openCollectionPage() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/collections/all?page=1");
+    }
+
+    // Handle password page
+    public void unlockStore() {
+
+        if (driver.getPageSource().contains("Enter store password")) {
+
+            WebElement password = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(passwordField)
+            );
+
+            password.sendKeys("thiedo");
+
+            driver.findElement(submitButton).click();
+        }
+    }
+
+    // Click product
+    public void clickSleeveShirtProduct() {
+        WebElement product = wait.until(
+                ExpectedConditions.elementToBeClickable(sleeveShirtProduct)
+        );
+        product.click();
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+}

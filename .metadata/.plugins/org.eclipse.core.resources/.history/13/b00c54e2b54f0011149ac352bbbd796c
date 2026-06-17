@@ -1,0 +1,61 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.StorePage;
+import pages.StorePasswordPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+public class StorePasswordTest {
+
+    WebDriver driver;
+    StorePage openStore;
+    StorePasswordPage passwordPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        openStore = new StorePage(driver);
+        passwordPage = new StorePasswordPage(driver);
+    }
+
+    @Test
+    public void unlockStoreTest() {
+
+        try {
+            // Step 1: Open store
+            openStore.openStore();
+
+            // Step 2: Enter password
+            passwordPage.enterPassword("thiedo");
+
+            // Step 3: Submit
+            passwordPage.clickSubmit();
+
+            Thread.sleep(3000); // temporary wait (replace with WebDriverWait later)
+
+            System.out.println("Current URL: " + driver.getCurrentUrl());
+
+            Assertions.assertTrue(
+                    driver.getCurrentUrl().contains("myshopify.com"),
+                    "Store not unlocked properly"
+            );
+
+            ScreenshotUtil.capture(driver, "store_unlocked_success");
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.capture(driver, "store_unlocked_failure");
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

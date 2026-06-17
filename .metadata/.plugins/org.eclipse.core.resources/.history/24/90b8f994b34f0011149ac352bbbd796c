@@ -1,0 +1,77 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+import utils.ScreenshotUtil;
+
+public class OtpPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public OtpPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(40));
+    }
+
+    By otpInput = By.xpath(
+            "//input[@type='text' or @inputmode='numeric' or contains(@name,'code') or contains(@placeholder,'code')]"
+    );
+
+    By submitButton = By.xpath(
+            "//button[contains(text(),'Submit') or contains(text(),'Verify') or contains(text(),'Continue') or @type='submit']"
+    );
+
+    public void waitForOtpPage() {
+
+        wait.until(driver ->
+                driver.getCurrentUrl().contains("authentication") ||
+                driver.getCurrentUrl().contains("code")
+        );
+
+        System.out.println("OTP page loaded");
+    }
+
+    // 🔥 OTP comes from TEST (not user input)
+    public void enterOtp(String otp) {
+
+        waitForOtpPage();
+
+        WebElement otpField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(otpInput)
+        );
+
+        otpField.click();
+        otpField.clear();
+        otpField.sendKeys(otp);
+
+        System.out.println("OTP entered: " + otp);
+    }
+
+    public void submitOtp() {
+
+        WebElement submit = wait.until(driver -> {
+            try {
+                WebElement el = driver.findElement(submitButton);
+                return (el.isDisplayed() && el.isEnabled()) ? el : null;
+            } catch (Exception e) {
+                return null;
+            }
+        });
+
+        submit.click();
+
+        System.out.println("OTP submit clicked");
+
+        wait.until(driver ->
+                driver.getCurrentUrl().contains("myshopify.com")
+        );
+
+        System.out.println("Redirected to store page");
+
+        ScreenshotUtil.capture(driver, "login_success_after_otp");
+    }
+}

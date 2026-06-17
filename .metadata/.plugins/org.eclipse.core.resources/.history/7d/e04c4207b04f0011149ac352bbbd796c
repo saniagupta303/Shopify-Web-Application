@@ -1,0 +1,74 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    // Email field (safe for Shopify variations)
+    By emailInput = By.xpath(
+            "//input[@type='email' or @name='email' or contains(@placeholder,'email') or contains(@placeholder,'Email')]"
+    );
+
+    // 🔥 UPDATED: multiple fallback for submit button
+    By submitButton = By.xpath(
+            "//button[@type='submit' or contains(@class,'submit') or contains(@class,'email')]" +
+            " | //input[@type='submit']"
+    );
+
+    public void openLoginPage() {
+
+        driver.get("https://store-1-dpsqam7f.myshopify.com/account/login");
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(emailInput));
+
+        System.out.println("Login page opened directly");
+    }
+
+    public void enterEmail(String email) {
+
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        );
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered: " + email);
+    }
+
+    public void clickEmailSubmit() {
+
+        // 🔥 wait until ANY submit button becomes clickable
+        WebElement submit = wait.until(driver -> {
+            try {
+                WebElement el = driver.findElement(submitButton);
+                return (el.isDisplayed() && el.isEnabled()) ? el : null;
+            } catch (Exception e) {
+                return null;
+            }
+        });
+
+        submit.click();
+
+        System.out.println("Submit clicked");
+    }
+
+    public boolean isOtpPage() {
+
+        wait.until(ExpectedConditions.urlContains("authentication"));
+
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

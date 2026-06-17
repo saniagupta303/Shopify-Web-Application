@@ -1,0 +1,38 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class ProductPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    private By buyNowButton = By.xpath("//button[contains(.,'Buy it now')]");
+
+    // open product page directly
+    public void openProductPage() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/products/sleeve-shirt?variant=52213396209947");
+    }
+
+    public void clickBuyNow() {
+
+        WebElement buyNow = wait.until(
+                ExpectedConditions.elementToBeClickable(buyNowButton)
+        );
+
+        buyNow.click();
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+}

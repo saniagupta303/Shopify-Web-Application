@@ -1,0 +1,53 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.ProductPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class ProductTest {
+
+    WebDriver driver;
+    ProductPage productPage;
+
+    @BeforeEach
+    public void setUp() {
+        driver = DriverFactory.initDriver();
+        productPage = new ProductPage(driver);
+    }
+
+    @Test
+    public void verifySleeveShirtProduct() {
+
+        try {
+            // Step 1: open store
+            productPage.openCollectionPage();
+
+            // Step 2: unlock store (password = thiedo)
+            productPage.unlockStore();
+
+            // Step 3: click product
+            productPage.clickSleeveShirtProduct();
+
+            // Step 4: validation
+            assertTrue(productPage.getCurrentUrl().contains("sleeve-shirt"));
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.capture(driver, "sleeve_shirt_failure");
+
+            throw e;
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

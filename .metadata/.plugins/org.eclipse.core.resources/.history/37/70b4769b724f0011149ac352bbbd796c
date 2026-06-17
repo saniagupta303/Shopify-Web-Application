@@ -1,0 +1,44 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class LoginPage {
+
+    WebDriver driver;
+
+    // WebDriver Constructor
+    public LoginPage(WebDriver driver) {
+    	
+        this.driver = driver;
+    }
+
+    // Locators
+
+    By emailField = By.id("account_email");
+    By continueButton = By.name("commit");
+
+
+    // Action Methods - Email
+    public void enterEmail(String email) {
+        driver.findElement(emailField).sendKeys(email);
+    }
+
+    // Action Methods - Continue
+    public void clickContinue() {
+        driver.findElement(continueButton).click();
+    }
+
+    // Combined Method
+    public void loginWithEmail(String email) {
+    	
+        driver.findElement(emailField).sendKeys(email);
+        driver.findElement(continueButton).click();
+    }
+
+
+    // Get Page Title
+    public String getPageTitle() {
+        return driver.getTitle();
+    }
+}

@@ -1,0 +1,36 @@
+package test;
+
+import base.BaseTest;
+import org.junit.jupiter.api.Test;
+import pages.LoginPage;
+import utils.ScreenshotUtil;
+
+public class LoginTest extends BaseTest {
+
+    @Test
+    public void testLogin() {
+
+        LoginPage login = new LoginPage(driver);
+
+        try {
+            // Step 1: wait for page
+            login.waitForPageToLoad();
+
+            // Step 2: enter email
+            login.enterEmail("test@gmail.com");
+
+            // Step 3: click continue
+            login.clickContinue();
+
+            System.out.println("✅ Login Test PASSED");
+            ScreenshotUtil.captureScreenshot(driver, "login_pass");
+
+        } catch (Exception e) {
+
+            System.out.println("❌ Login Test FAILED");
+            ScreenshotUtil.captureScreenshot(driver, "login_fail");
+
+            throw e;
+        }
+    }
+}

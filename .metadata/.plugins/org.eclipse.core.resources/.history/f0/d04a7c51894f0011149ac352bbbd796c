@@ -1,0 +1,58 @@
+package test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import pages.LoginPage;
+import pages.PasswordPage;
+import utils.ScreenshotUtil;
+
+public class PasswordTest {
+
+    public static void main(String[] args) {
+
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        try {
+
+            LoginPage loginPage = new LoginPage(driver);
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            // ✅ CHANGE 1: Small wait for page transition
+            Thread.sleep(3000);
+
+            PasswordPage passwordPage = new PasswordPage(driver);
+
+            // ✅ CHANGE 2: IMPORTANT CONDITION
+            if (passwordPage.isPasswordPageDisplayed()) {
+
+                passwordPage.enterPassword("your_password_here");
+                passwordPage.clickLogin();
+
+                ScreenshotUtil.captureScreenshot(driver, "Password_Pass");
+                System.out.println("✅ Password Test Passed");
+
+            } else {
+
+                // 🚨 FLOW NOT PASSWORD
+                ScreenshotUtil.captureScreenshot(driver, "Password_Not_Displayed");
+
+                System.out.println("❌ Password page NOT displayed");
+                System.out.println("👉 Likely OTP / challenge / invalid email");
+            }
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.captureScreenshot(driver, "Password_Fail");
+
+            System.out.println("❌ Test Failed");
+            e.printStackTrace();
+
+        } finally {
+            driver.quit();
+        }
+    }
+}

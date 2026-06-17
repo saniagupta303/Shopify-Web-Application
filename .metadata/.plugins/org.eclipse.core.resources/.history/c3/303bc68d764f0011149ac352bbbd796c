@@ -1,0 +1,46 @@
+package test;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class LoginTest {
+
+    public static void main(String[] args) {
+
+        WebDriver driver = new ChromeDriver();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        try {
+            // ✅ Step 1: Open Shopify login page directly
+            driver.get("https://accounts.shopify.com/lookup");
+            driver.manage().window().maximize();
+
+            // ✅ Step 2: Wait for email field and enter email
+            WebElement emailField = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(By.id("account_email"))
+            );
+            emailField.sendKeys("your-email@example.com");
+
+            // ✅ Step 3: Click Continue with email button
+            WebElement continueBtn = wait.until(
+                    ExpectedConditions.elementToBeClickable(
+                            By.xpath("//button[contains(.,'Continue')]"))
+            );
+            continueBtn.click();
+
+            // ✅ Optional: wait to observe result
+            Thread.sleep(5000);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            driver.quit();
+        }
+    }
+}

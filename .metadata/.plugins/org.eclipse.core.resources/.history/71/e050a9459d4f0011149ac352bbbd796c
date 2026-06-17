@@ -1,0 +1,16 @@
+package pages;
+
+import org.openqa.selenium.WebDriver;
+
+public class OtpPage {
+
+    WebDriver driver;
+
+    public OtpPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public boolean validateOtpUrl() {
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

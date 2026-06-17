@@ -1,0 +1,53 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.ProductPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class ProductTest {
+
+    WebDriver driver;
+    ProductPage productPage;
+
+    @BeforeEach
+    public void setUp() {
+        driver = DriverFactory.initDriver();
+        productPage = new ProductPage(driver);
+    }
+
+    @Test
+    public void verifySleeveShirtNavigation() {
+
+        try {
+            productPage.openCollectionPage();
+
+            // 🔑 handle password screen
+            productPage.unlockStore();
+
+            productPage.clickSleeveShirtProduct();
+
+            String url = productPage.getCurrentUrl();
+
+            assertTrue(url.contains("/products/sleeve-shirt"),
+                    "Navigation failed to Sleeve Shirt page");
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.capture(driver, "sleeve_shirt_failure");
+
+            throw e;
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

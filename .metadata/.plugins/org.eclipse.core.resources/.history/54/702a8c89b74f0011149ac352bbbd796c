@@ -1,0 +1,48 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.LoginPage;
+import utils.DriverFactory;
+
+public class LoginTest {
+
+    WebDriver driver;
+    LoginPage loginPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        loginPage = new LoginPage(driver);
+    }
+
+    @Test
+    public void loginFlowTest() {
+
+        try {
+            loginPage.openLoginPage();
+
+            loginPage.enterEmail("guptasania303@gmail.com");
+
+            System.out.println("Before submit click");
+
+            loginPage.clickEmailSubmitAndHandleOtp();
+
+            System.out.println("Login flow completed successfully");
+
+        } catch (Exception e) {
+
+            System.out.println("ERROR: " + e.getMessage());
+
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

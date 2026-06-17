@@ -1,0 +1,49 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    // Locators
+    private By emailField = By.id("account_email");
+    private By continueBtn = By.xpath("//button[@type='submit']");
+
+    // WebDriver Constructor
+    public LoginPage(WebDriver driver) {
+    	
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    // Open Shopify login page
+    public void openLoginPage() {
+    	
+        driver.get("https://accounts.shopify.com/lookup");
+        driver.manage().window().maximize();
+    }
+
+    // Enter Email
+    public void enterEmail(String email) {
+    	
+        WebElement emailInput = wait.until(ExpectedConditions.visibilityOfElementLocated(emailField));
+        
+        emailInput.clear();
+        emailInput.sendKeys(email);
+    }
+
+    // Click Continue
+    public void clickContinue() {
+    	
+        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(continueBtn));
+        btn.click();
+    }
+}

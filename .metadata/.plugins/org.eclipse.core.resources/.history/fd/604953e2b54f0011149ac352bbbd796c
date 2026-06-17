@@ -1,0 +1,25 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class StorePasswordPage {
+
+    WebDriver driver;
+
+    public StorePasswordPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    // Locators (Shopify password page default structure)
+    By passwordInput = By.name("password");
+    By submitButton = By.cssSelector("button[type='submit']");
+
+    public void enterPassword(String password) {
+        driver.findElement(passwordInput).sendKeys(password);
+    }
+
+    public void clickSubmit() {
+        driver.findElement(submitButton).click();
+    }
+}

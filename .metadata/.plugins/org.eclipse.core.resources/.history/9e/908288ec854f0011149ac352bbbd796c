@@ -1,0 +1,113 @@
+//package pages;
+//
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.support.ui.ExpectedConditions;
+//import org.openqa.selenium.support.ui.WebDriverWait;
+//
+//import java.time.Duration;
+//
+//public class LoginPage {
+//
+//    WebDriver driver;
+//    WebDriverWait wait;
+//
+//    // Locators
+//    private By emailField = By.id("account_email");
+//    private By continueBtn = By.xpath("//button[@type='submit']");
+//
+//    // WebDriver Constructor
+//    public LoginPage(WebDriver driver) {
+//    	
+//        this.driver = driver;
+//        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+//    }
+//
+//    // Open Shopify login page
+//    public void openLoginPage() {
+//    	
+//        driver.get("https://accounts.shopify.com/lookup");
+//        driver.manage().window().maximize();
+//    }
+//
+//    // Enter Email
+//    public void enterEmail(String email) {
+//    	
+//        WebElement emailInput = wait.until(ExpectedConditions.visibilityOfElementLocated(emailField));
+//        
+//        emailInput.clear();
+//        emailInput.sendKeys(email);
+//    }
+//
+//    // Click Continue
+//    public void clickContinue() {
+//    	
+//        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(continueBtn));
+//        btn.click();
+//        
+//        wait.until(ExpectedConditions.or(ExpectedConditions.urlContains("/login"),ExpectedConditions.presenceOfElementLocated(By.id("account_password"))));
+//    }
+//}
+
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    // ✅ Email field
+    By emailField = By.id("account_email");
+
+    // ✅ Continue button (UPDATED locator)
+    By continueBtn = By.xpath("//button[@type='submit']");
+
+    // ✅ Password field
+    By passwordField = By.id("account_password");
+
+    // ================= METHODS =================
+
+    public void enterEmail(String email) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailField)).sendKeys(email);
+    }
+
+    public void clickContinue() {
+
+        // ✅ CHANGE 1: Proper wait before click
+        WebElement btn = wait.until(ExpectedConditions.elementToBeClickable(continueBtn));
+        btn.click();
+
+        // ✅ CHANGE 2: DEBUG URL (VERY IMPORTANT)
+        System.out.println("After clicking Continue URL: " + driver.getCurrentUrl());
+
+        // ✅ CHANGE 3: Wait for either password OR same page (safe handling)
+        try {
+            wait.until(ExpectedConditions.presenceOfElementLocated(passwordField));
+            System.out.println("Password page loaded successfully");
+        } catch (Exception e) {
+            System.out.println("Password page NOT loaded. Still on: " + driver.getCurrentUrl());
+        }
+    }
+
+    public void enterPassword(String password) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField)).sendKeys(password);
+    }
+
+    public void clickLogin() {
+        wait.until(ExpectedConditions.elementToBeClickable(continueBtn)).click();
+    }
+}

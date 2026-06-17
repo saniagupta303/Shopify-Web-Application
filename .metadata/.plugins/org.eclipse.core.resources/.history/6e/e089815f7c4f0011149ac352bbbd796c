@@ -1,0 +1,47 @@
+package test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import pages.LoginPage;
+import pages.PasswordPage;
+import utils.ScreenshotUtil;
+
+public class PasswordTest {
+
+    public static void main(String[] args) {
+
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            LoginPage loginPage = new LoginPage(driver);
+            PasswordPage passwordPage = new PasswordPage(driver);
+
+            // ✅ Step 1: Email
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            // ✅ Step 2: Password
+            passwordPage.enterPassword("Sania@30");
+            passwordPage.clickLogin();
+
+            // ✅ PASS Screenshot
+            ScreenshotUtil.captureScreenshot(driver, "Password_Login_Pass");
+
+            System.out.println("✅ Password Login Test Passed");
+
+        } catch (Exception e) {
+
+            // ❌ FAIL Screenshot
+            ScreenshotUtil.captureScreenshot(driver, "Password_Login_Fail");
+
+            System.out.println("❌ Password Login Test Failed");
+            e.printStackTrace();
+
+        } finally {
+            driver.quit();
+        }
+    }
+}

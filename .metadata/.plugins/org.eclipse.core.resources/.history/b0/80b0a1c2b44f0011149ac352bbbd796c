@@ -1,0 +1,20 @@
+package pages;
+
+import org.openqa.selenium.WebDriver;
+
+public class StorePage {
+
+    WebDriver driver;
+
+    public StorePage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void openStore() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/");
+    }
+
+    public String getUrl() {
+        return driver.getCurrentUrl();
+    }
+}

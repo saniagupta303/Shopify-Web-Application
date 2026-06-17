@@ -1,0 +1,51 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    // Step 1: Click login entry (ui-heading)
+    By loginEntry = By.className("ui-heading");
+
+    // Step 2: Email field
+    By emailField = By.id("account_email");
+
+    // Step 3: Continue button
+    By continueBtn = By.name("commit");
+
+    // Click login entry
+    public void openLoginPage() {
+        WebElement element = wait.until(
+                ExpectedConditions.elementToBeClickable(loginEntry)
+        );
+        element.click();
+    }
+
+    // Enter email
+    public void enterEmail(String email) {
+        WebElement emailInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailField)
+        );
+        emailInput.clear();
+        emailInput.sendKeys(email);
+    }
+
+    // Click continue
+    public void clickContinue() {
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(continueBtn)
+        );
+        btn.click();
+    }
+}

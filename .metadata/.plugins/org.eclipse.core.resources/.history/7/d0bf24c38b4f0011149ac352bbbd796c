@@ -1,0 +1,45 @@
+package test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import pages.LoginPage;
+import utils.ScreenshotUtil;
+
+public class LoginTest {
+
+    public static void main(String[] args) {
+
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        try {
+            LoginPage loginPage = new LoginPage(driver);
+
+            // Step 1: Open login page
+            loginPage.openLoginPage();
+
+            // Step 2: Enter email
+            loginPage.enterEmail("guptasania303@gmail.com");
+
+            // Step 3: Click continue
+            loginPage.clickContinue();
+
+            // ✅ PASS Screenshot
+            ScreenshotUtil.captureScreenshot(driver, "Login_Pass");
+
+            System.out.println("✅ Login Test Passed");
+
+        } catch (Exception e) {
+
+            // ❌ FAIL Screenshot
+            ScreenshotUtil.captureScreenshot(driver, "Login_Fail");
+
+            System.out.println("❌ Login Test Failed");
+            e.printStackTrace();
+
+        } finally {
+            driver.quit();
+        }
+    }
+}

@@ -1,0 +1,26 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class LoginPage {
+
+    WebDriver driver;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    // Locators
+    By email = By.id("account_email");
+    By continueBtn = By.name("commit");
+
+    // Actions
+    public void enterEmail(String mail) {
+        driver.findElement(email).sendKeys(mail);
+    }
+
+    public void clickContinue() {
+        driver.findElement(continueBtn).click();
+    }
+}

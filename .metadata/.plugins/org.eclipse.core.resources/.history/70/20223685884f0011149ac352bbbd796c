@@ -1,0 +1,57 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class PasswordPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    // 🔐 Locators
+    private By passwordField = By.id("account_password");
+    private By loginBtn = By.className("ui-button__text");
+
+    // Constructor
+    public PasswordPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    // Wait for password page to load
+    public void waitForPasswordPage() {
+
+        wait.until(ExpectedConditions.or(
+                ExpectedConditions.urlContains("/login"),
+                ExpectedConditions.visibilityOfElementLocated(passwordField)
+        ));
+
+        System.out.println("✅ Password page loaded: " + driver.getCurrentUrl());
+    }
+
+    // Enter password
+    public void enterPassword(String password) {
+
+        WebElement passInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(passwordField)
+        );
+
+        passInput.clear();
+        passInput.sendKeys(password);
+    }
+
+    // Click Login
+    public void clickLogin() {
+
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(loginBtn)
+        );
+
+        btn.click();
+    }
+}

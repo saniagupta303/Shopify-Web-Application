@@ -1,0 +1,58 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.ProductPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+public class ProductTest {
+
+    WebDriver driver;
+    ProductPage productPage;
+
+    @BeforeEach
+    public void setUp() {
+
+        // initialize driver from your DriverFactory
+        driver = DriverFactory.initDriver();
+
+        productPage = new ProductPage(driver);
+    }
+
+    @Test
+    public void verifySleeveShirtProductNavigation() {
+
+        try {
+            // Step 1: open collection page
+            productPage.openCollectionPage();
+
+            // Step 2: click product
+            productPage.clickSleeveShirtProduct();
+
+            // Step 3: validation
+            String url = productPage.getCurrentUrl();
+
+            assertTrue(url.contains("/products/sleeve-shirt"),
+                    "User is NOT navigated to Sleeve Shirt product page");
+
+        } catch (Exception e) {
+
+            // screenshot on failure using your util
+            ScreenshotUtil.capture(driver, "sleeve_shirt_test_failed");
+
+            throw e;
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

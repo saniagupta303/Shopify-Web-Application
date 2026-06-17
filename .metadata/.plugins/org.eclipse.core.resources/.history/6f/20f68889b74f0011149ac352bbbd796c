@@ -1,0 +1,88 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+import utils.ScreenshotUtil;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    // 🔥 Email field (flexible Shopify locator)
+    By emailInput = By.xpath(
+            "//input[@type='email' or @name='email' or contains(@placeholder,'email') or contains(@placeholder,'Email')]"
+    );
+
+    // 🔥 Submit / Continue button (robust)
+    By submitButton = By.xpath(
+            "//button[contains(@type,'submit') or contains(.,'Continue') or contains(@class,'submit')]" +
+            " | //input[@type='submit']"
+    );
+
+    // STEP 1: Open login page
+    public void openLoginPage() {
+
+        driver.get("https://store-1-dpsqam7f.myshopify.com/account/login");
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(emailInput));
+
+        System.out.println("Login page opened directly");
+    }
+
+    // STEP 2: Enter email
+    public void enterEmail(String email) {
+
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        );
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered: " + email);
+    }
+
+    // STEP 3: Click submit + handle OTP
+    public void clickEmailSubmitAndHandleOtp() {
+
+        WebElement submit = wait.until(driver -> {
+            try {
+                WebElement el = driver.findElement(submitButton);
+                return (el.isDisplayed() && el.isEnabled()) ? el : null;
+            } catch (Exception e) {
+                return null;
+            }
+        });
+
+        // 🔥 safe click (normal + JS fallback)
+        try {
+            submit.click();
+        } catch (Exception e) {
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", submit);
+        }
+
+        System.out.println("Submit clicked");
+
+        // 🔥 wait for OTP page
+        wait.until(driver ->
+                driver.getCurrentUrl().contains("authentication") ||
+                driver.getCurrentUrl().contains("challenge") ||
+                driver.getCurrentUrl().contains("verify")
+        );
+
+        System.out.println("OTP page loaded");
+
+        // 🔥 screenshot using your util class
+        ScreenshotUtil.capture(driver, "otp_page");
+    }
+}

@@ -1,0 +1,82 @@
+package test;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+import pages.LoginPage;
+import pages.PasswordPage;
+import utils.ScreenshotUtil;
+import utils.EmailUtil;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class PasswordTest {
+
+    WebDriver driver;
+    String screenshotPath;
+
+    @BeforeAll
+    void setup() {
+        driver = new ChromeDriver();
+    }
+
+    @Test
+    void testPasswordLogin() {
+
+        try {
+            // 🔹 Step 1: Email Page
+            LoginPage loginPage = new LoginPage(driver);
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            // 🔹 Step 2: Password Page
+            PasswordPage passwordPage = new PasswordPage(driver);
+            passwordPage.enterPassword("Password");
+            passwordPage.clickLogin();
+
+            // 🔹 Step 3: Validation
+            boolean status = passwordPage.isLoginSuccessful();
+
+            // 🔹 Step 4: Screenshot
+            screenshotPath = "login_result";
+            ScreenshotUtil.captureScreenshot(driver, screenshotPath);
+
+            // 🔹 Step 5: Email
+            if (status) {
+                EmailUtil.sendEmail(
+                        "Login Passed",
+                        "Login successful ✅",
+                        "screenshots/" + screenshotPath + ".png"
+                );
+                Assertions.assertTrue(status);
+            } else {
+                EmailUtil.sendEmail(
+                        "Login Failed",
+                        "Login failed ❌",
+                        "screenshots/" + screenshotPath + ".png"
+                );
+                Assertions.fail("Login failed");
+            }
+
+        } catch (Exception e) {
+
+            // 🔴 On Exception → Screenshot + Email
+            screenshotPath = "error_login";
+            ScreenshotUtil.captureScreenshot(driver, screenshotPath);
+
+            EmailUtil.sendEmail(
+                    "Test Failed - Exception",
+                    e.getMessage(),
+                    "screenshots/" + screenshotPath + ".png"
+            );
+
+            throw e;
+        }
+    }
+
+    @AfterAll
+    void tearDown() {
+        driver.quit();
+    }
+}

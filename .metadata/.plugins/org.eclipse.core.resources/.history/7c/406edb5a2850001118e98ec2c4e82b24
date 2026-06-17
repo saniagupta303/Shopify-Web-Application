@@ -1,0 +1,48 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class ProductPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    // Open collection page
+    public void openCollectionPage() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/collections/all?page=1");
+    }
+
+    // FIXED LOCATOR (most reliable for Shopify grids)
+    private By sleeveShirtProduct = By.xpath(
+            "//a[.//span[contains(text(),'Sleeve') or contains(text(),'Sleeve Shirt')] or contains(.,'Sleeve Shirt')]"
+    );
+
+    public void clickSleeveShirtProduct() {
+
+        // wait for any product to load
+        wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.xpath("//a[contains(@href,'/products')]")
+        ));
+
+        WebElement product = wait.until(
+                ExpectedConditions.elementToBeClickable(sleeveShirtProduct)
+        );
+
+        product.click();
+    }
+
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
+    }
+}

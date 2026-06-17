@@ -1,0 +1,55 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.LoginPage;
+import pages.OtpPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+public class OtpTest {
+
+    WebDriver driver;
+
+    LoginPage loginPage;
+    OtpPage otpPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+
+        loginPage = new LoginPage(driver);
+        otpPage = new OtpPage(driver);
+    }
+
+    @Test
+    public void otpFlowTest() {
+
+        try {
+            // LOGIN FLOW
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickEmailSubmitAndHandleOtp();
+
+            // 🔥 YOU PROVIDE OTP HERE
+            String otp = "873324";   // <-- replace with real OTP
+
+            otpPage.enterOtp(otp);
+            otpPage.submitOtp();
+
+            ScreenshotUtil.capture(driver, "login_success_after_otp");
+
+        } catch (Exception e) {
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

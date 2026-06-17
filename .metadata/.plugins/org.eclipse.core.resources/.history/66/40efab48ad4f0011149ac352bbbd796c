@@ -1,0 +1,58 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.LoginPage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+public class LoginTest {
+
+    WebDriver driver;
+    LoginPage loginPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        loginPage = new LoginPage(driver);
+    }
+
+    @Test
+    public void loginFlowTest() {
+
+        try {
+            // STEP 1: Open login page
+            loginPage.openLoginPage();
+
+            // STEP 2: Enter email
+            loginPage.enterEmail("guptasania303@gmail.com");
+
+            // STEP 3: Click submit
+            loginPage.clickEmailSubmit();
+
+            // STEP 4: Validate OTP page
+            Assertions.assertTrue(
+                    loginPage.isOtpPage(),
+                    "OTP page not loaded correctly"
+            );
+
+            ScreenshotUtil.capture(driver, "login_success");
+
+            System.out.println("Login flow completed successfully");
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.capture(driver, "login_failure");
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

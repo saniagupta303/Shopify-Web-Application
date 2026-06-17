@@ -1,0 +1,70 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    // 🔥 Email input (flexible locator for Shopify)
+    By emailInput = By.xpath(
+            "//input[@type='email' or @name='email' or contains(@placeholder,'email') or contains(@placeholder,'Email')]"
+    );
+
+    // 🔥 Submit button (your class)
+    By submitButton = By.cssSelector(".account__email-submit.button.primary");
+
+    // STEP 1: Open login page directly
+    public void openLoginPage() {
+
+        driver.get("https://store-1-dpsqam7f.myshopify.com/account/login");
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(emailInput));
+
+        System.out.println("Login page opened directly");
+    }
+
+    // STEP 2: Enter email
+    public void enterEmail(String email) {
+
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        );
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered: " + email);
+    }
+
+    // STEP 3: Click submit
+    public void clickEmailSubmit() {
+
+        WebElement submit = wait.until(driver -> {
+            WebElement el = driver.findElement(submitButton);
+            return (el.isDisplayed() && el.isEnabled()) ? el : null;
+        });
+
+        submit.click();
+
+        System.out.println("Submit clicked");
+    }
+
+    // STEP 4: Validate OTP page
+    public boolean isOtpPage() {
+
+        wait.until(ExpectedConditions.urlContains("authentication"));
+
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

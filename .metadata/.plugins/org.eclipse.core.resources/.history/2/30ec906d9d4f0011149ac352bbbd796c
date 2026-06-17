@@ -1,0 +1,53 @@
+package test;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+import pages.*;
+import utils.*;
+
+public class LoginTest {
+
+    WebDriver driver;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        driver.get("https://store-1-dpsqam7f.myshopify.com/");
+    }
+
+    @Test
+    public void testLoginOtpFlow() {
+
+        try {
+            HomePage home = new HomePage(driver);
+            AccountPage account = new AccountPage(driver);
+            OtpPage otp = new OtpPage(driver);
+
+            home.clickAccount();
+
+            account.enterEmail("guptasania303@gmail.com");
+            account.clickSubmit();
+
+            Thread.sleep(3000);
+
+            String currentUrl = driver.getCurrentUrl();
+
+            String expectedPrefix = "https://shopify.com/authentication";
+
+            Assertions.assertTrue(currentUrl.startsWith(expectedPrefix));
+
+            if (otp.validateOtpUrl()) {
+                ScreenshotUtil.capture(driver, "success");
+            }
+
+        } catch (Exception e) {
+            ScreenshotUtil.capture(driver, "failure");
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        driver.quit();
+    }
+}

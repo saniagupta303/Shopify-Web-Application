@@ -1,0 +1,52 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+    }
+
+    // Step 1: Click "Continue with email"
+    By continueWithEmailBtn = By.xpath("//button[contains(.,'Continue with email')]");
+
+    // Step 2: Email field (appears after click)
+    By emailField = By.xpath("//input[@type='email']");
+
+    // Step 3: Continue button
+    By continueBtn = By.xpath("//button[@type='submit']");
+
+    // Actions
+
+    public void clickContinueWithEmail() {
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(continueWithEmailBtn)
+        );
+        btn.click();
+    }
+
+    public void enterEmail(String email) {
+        WebElement emailInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailField)
+        );
+        emailInput.sendKeys(email);
+    }
+
+    public void clickContinue() {
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(continueBtn)
+        );
+        btn.click();
+    }
+}

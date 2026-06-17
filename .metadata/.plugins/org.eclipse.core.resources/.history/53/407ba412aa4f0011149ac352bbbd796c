@@ -1,0 +1,49 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+    }
+
+    By accountIcon = By.className("account-button__icon");
+
+    By emailInput = By.id("account-email");
+
+    By submitButton = By.className("account__email-submit-icon");
+
+    // STEP 1: Click account icon and wait for email page
+    public void clickAccount() {
+        wait.until(ExpectedConditions.elementToBeClickable(accountIcon)).click();
+
+        // wait until email field is visible so user can type manually
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput));
+    }
+
+    // STEP 2: Click submit after manual email entry
+    public void clickEmailSubmit() {
+
+        WebElement submit = wait.until(
+                ExpectedConditions.elementToBeClickable(submitButton)
+        );
+
+        submit.click();
+    }
+
+    // STEP 3: Validate OTP page
+    public boolean isOtpPage() {
+
+        wait.until(ExpectedConditions.urlContains("authentication"));
+
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

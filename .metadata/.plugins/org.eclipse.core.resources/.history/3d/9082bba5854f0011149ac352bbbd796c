@@ -1,0 +1,131 @@
+//package test;
+//
+//import io.github.bonigarcia.wdm.WebDriverManager;
+//import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.chrome.ChromeDriver;
+//import pages.LoginPage;
+//import utils.ScreenshotUtil;
+//
+//public class LoginTest {
+//
+//    public static void main(String[] args) {
+//
+//        WebDriverManager.chromedriver().setup();
+//        WebDriver driver = new ChromeDriver();
+//
+//        try {
+//            LoginPage loginPage = new LoginPage(driver);
+//
+//            // Open login page
+//            loginPage.openLoginPage();
+//
+//            // Enter email
+//            loginPage.enterEmail("guptasania303@gmail.com");
+//
+//            // Click continue
+//            loginPage.clickContinue();
+//
+//            // Login Pass Screenshot
+//            System.out.println("Login Test Pass");
+//            ScreenshotUtil.captureScreenshot(driver, "Login Pass");
+//
+//            
+//
+//        } 
+//        catch (Exception e) {
+//
+//            // Login Fail Screenshot
+//        	System.out.println("Login Test Fail");
+//            ScreenshotUtil.captureScreenshot(driver, "Login_Fail");
+//
+//            e.printStackTrace();
+//
+//        } 
+//        finally {
+//        	
+//            driver.quit();
+//        }
+//    }
+//}
+
+//package tests;
+//
+//import base.BaseTest;
+//import org.testng.annotations.Test;
+//import pages.LoginPage;
+//import utils.ScreenshotUtil;
+//
+//public class LoginTest extends BaseTest {
+//
+//    @Test
+//    public void testLogin() {
+//
+//        try {
+//            driver.get("https://accounts.shopify.com/lookup");
+//
+//            LoginPage loginPage = new LoginPage(driver);
+//
+//            loginPage.enterEmail("guptasania303@gmail.com");
+//            loginPage.clickContinue();
+//
+//            // ✅ Wait little (optional but helpful)
+//            Thread.sleep(3000);
+//
+//            loginPage.enterPassword("your_password_here");
+//            loginPage.clickLogin();
+//
+//        } catch (Exception e) {
+//            System.out.println("Test Failed: " + e.getMessage());
+//
+//            // ✅ Screenshot on failure
+//            ScreenshotUtil.takeScreenshot(driver, "login_error");
+//        }
+//    }
+//}
+
+package tests;
+
+import base.BaseTest;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import pages.LoginPage;
+import utils.ScreenshotUtil;
+
+public class LoginTest extends BaseTest {
+
+    LoginPage loginPage;
+
+    @BeforeEach
+    public void setUpTest() {
+        setUp(); // from BaseTest
+        driver.get("https://accounts.shopify.com/lookup");
+        loginPage = new LoginPage(driver);
+    }
+
+    @Test
+    public void testLogin() {
+
+        try {
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            // small wait for transition
+            Thread.sleep(3000);
+
+            loginPage.enterPassword("your_password_here");
+            loginPage.clickLogin();
+
+        } catch (Exception e) {
+            System.out.println("Test Failed: " + e.getMessage());
+
+            // ✅ screenshot on failure
+            ScreenshotUtil.takeScreenshot(driver, "login_error");
+        }
+    }
+
+    @AfterEach
+    public void tearDownTest() {
+        tearDown(); // from BaseTest
+    }
+}

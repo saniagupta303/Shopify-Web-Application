@@ -1,0 +1,41 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    // Constructor
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    // Locators (UPDATED - more stable)
+    By emailField = By.name("account[email]");
+    By continueButton = By.xpath("//button[@type='submit']");
+
+    // Enter Email with wait
+    public void enterEmail(String email) {
+        WebElement emailInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailField)
+        );
+        emailInput.sendKeys(email);
+    }
+
+    // Click Continue with wait
+    public void clickContinue() {
+        WebElement btn = wait.until(
+                ExpectedConditions.elementToBeClickable(continueButton)
+        );
+        btn.click();
+    }
+}

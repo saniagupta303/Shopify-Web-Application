@@ -1,0 +1,19 @@
+package test;
+
+import base.BaseTest;
+import org.junit.jupiter.api.Test;
+import pages.LoginPage;
+
+public class LoginTest extends BaseTest {
+
+    @Test
+    public void testLogin() throws InterruptedException {
+
+        LoginPage login = new LoginPage(driver);
+
+        login.enterEmail("test@gmail.com");
+        login.clickContinue();
+
+        Thread.sleep(3000);
+    }
+}

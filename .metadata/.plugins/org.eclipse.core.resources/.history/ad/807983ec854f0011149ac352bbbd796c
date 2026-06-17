@@ -1,0 +1,71 @@
+package test;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+// ✅ NEW IMPORT (ADDED)
+import io.github.bonigarcia.wdm.WebDriverManager;
+
+import pages.LoginPage;
+import pages.PasswordPage;
+import utils.ScreenshotUtil;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class PasswordTest {
+
+    WebDriver driver;
+
+    @BeforeAll
+    void setup() {
+
+        // ✅ ✅ CHANGE #1: Added WebDriverManager (FIXES VERSION ERROR)
+        WebDriverManager.chromedriver().setup();
+
+        // Existing line (no change)
+        driver = new ChromeDriver();
+    }
+
+    @Test
+    void testPasswordLogin() {
+
+        try {
+            // Step 1: Email Page
+            LoginPage loginPage = new LoginPage(driver);
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            // Step 2: Password Page
+            PasswordPage passwordPage = new PasswordPage(driver);
+            passwordPage.enterPassword("Sania@30");
+            passwordPage.clickLogin();
+
+            // Step 3: Validation
+            boolean status = passwordPage.isLoginSuccessful();
+
+            if (status) {
+                ScreenshotUtil.captureScreenshot(driver, "login_pass");
+                Assertions.assertTrue(true);
+            } else {
+                ScreenshotUtil.captureScreenshot(driver, "login_fail");
+                Assertions.fail("Login Failed");
+            }
+
+        } catch (Exception e) {
+
+            // Step 4: Screenshot on error
+            ScreenshotUtil.captureScreenshot(driver, "login_error");
+            throw e;
+        }
+    }
+
+    @AfterAll
+    void tearDown() {
+
+        // ✅ ✅ CHANGE #2: Added NULL CHECK (fix NullPointerException)
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

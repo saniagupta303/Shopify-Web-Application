@@ -1,0 +1,73 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    By accountIcon = By.className("account-button__icon");
+
+    // 🔥 more flexible locator (NOT strict email type)
+    By emailInput = By.xpath(
+            "//input[contains(@name,'email') or contains(@type,'email') or contains(@placeholder,'email') or contains(@placeholder,'Email')]"
+    );
+
+    By submitButton = By.cssSelector(".account__email-submit.button.primary");
+
+    public void clickAccount() {
+
+        wait.until(ExpectedConditions.elementToBeClickable(accountIcon)).click();
+
+        System.out.println("Account clicked");
+
+        // 🔥 IMPORTANT DEBUG
+        System.out.println("URL after click: " + driver.getCurrentUrl());
+    }
+
+    public void enterEmail(String email) {
+
+        // 🔥 WAIT UNTIL EMAIL INPUT ACTUALLY EXISTS (NOT JUST VISIBLE)
+        WebElement emailField = wait.until(driver -> {
+            try {
+                WebElement el = driver.findElement(emailInput);
+                return (el.isDisplayed() && el.isEnabled()) ? el : null;
+            } catch (Exception e) {
+                return null;
+            }
+        });
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered");
+    }
+
+    public void clickEmailSubmit() {
+
+        WebElement submit = wait.until(
+                ExpectedConditions.elementToBeClickable(submitButton)
+        );
+
+        submit.click();
+
+        System.out.println("Submit clicked");
+    }
+
+    public boolean isOtpPage() {
+
+        wait.until(ExpectedConditions.urlContains("authentication"));
+
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

@@ -1,0 +1,54 @@
+package test;
+
+import io.github.bonigarcia.wdm.WebDriverManager;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import pages.LoginPage;
+import pages.PasswordPage;
+import utils.ScreenshotUtil;
+
+public class PasswordTest {
+
+    public static void main(String[] args) {
+
+        WebDriverManager.chromedriver().setup();
+        WebDriver driver = new ChromeDriver();
+
+        try {
+
+            LoginPage loginPage = new LoginPage(driver);
+            loginPage.openLoginPage();
+            loginPage.enterEmail("guptasania303@gmail.com");
+            loginPage.clickContinue();
+
+            PasswordPage passwordPage = new PasswordPage(driver);
+
+            // ✅ CHANGE 1: IMPORTANT CHECK
+            if (passwordPage.isPasswordPageDisplayed()) {
+
+                passwordPage.enterPassword("your_password_here");
+                passwordPage.clickLogin();
+
+                ScreenshotUtil.captureScreenshot(driver, "Password_Pass");
+                System.out.println("✅ Password Test Passed");
+
+            } else {
+
+                ScreenshotUtil.captureScreenshot(driver, "Password_Not_Displayed");
+
+                System.out.println("❌ Password page NOT displayed");
+                System.out.println("👉 Shopify stayed on lookup / OTP / challenge page");
+            }
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.captureScreenshot(driver, "Password_Fail");
+
+            System.out.println("❌ Test Failed");
+            e.printStackTrace();
+
+        } finally {
+            driver.quit();
+        }
+    }
+}

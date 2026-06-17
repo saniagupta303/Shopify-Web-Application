@@ -1,0 +1,71 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+import utils.ScreenshotUtil;   // 🔥 USING YOUR EXISTING UTILITY
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(30));
+    }
+
+    By emailInput = By.xpath(
+            "//input[@type='email' or @name='email' or contains(@placeholder,'email') or contains(@placeholder,'Email')]"
+    );
+
+    By submitButton = By.cssSelector(".account__email-submit.button.primary");
+
+    public void openLoginPage() {
+
+        driver.get("https://store-1-dpsqam7f.myshopify.com/account/login");
+
+        wait.until(ExpectedConditions.presenceOfElementLocated(emailInput));
+
+        System.out.println("Login page opened directly");
+    }
+
+    public void enterEmail(String email) {
+
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        );
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered: " + email);
+    }
+
+    public void clickEmailSubmitAndHandleOtp() {
+
+        WebElement submit = wait.until(driver -> {
+            WebElement el = driver.findElement(submitButton);
+            return (el.isDisplayed() && el.isEnabled()) ? el : null;
+        });
+
+        submit.click();
+
+        System.out.println("Submit clicked");
+
+        // 🔥 WAIT FOR OTP PAGE
+        wait.until(driver ->
+                driver.getCurrentUrl().contains("authentication") ||
+                driver.getCurrentUrl().contains("challenge") ||
+                driver.getCurrentUrl().contains("verify")
+        );
+
+        System.out.println("OTP page loaded");
+
+        // 🔥 USING YOUR UTILS SCREENSHOT CLASS
+        ScreenshotUtil.capture(driver, "otp_page");
+    }
+}

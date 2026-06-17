@@ -1,0 +1,46 @@
+package test;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class LoginTest {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        // Set path to chromedriver if needed
+        WebDriver driver = new ChromeDriver();
+
+        // Open initial page
+        driver.get("https://your-starting-url.com"); // <-- replace this
+
+        driver.manage().window().maximize();
+
+        // Wait for page load
+        Thread.sleep(3000);
+
+        // Step 1: Click on ui-heading (to open login page)
+        WebElement loginEntry = driver.findElement(By.className("ui-heading"));
+        loginEntry.click();
+
+        // Wait for navigation to login page
+        Thread.sleep(5000);
+
+        // Step 2: Enter email
+        WebElement emailField = driver.findElement(By.id("account_email"));
+        emailField.sendKeys("your-email@example.com");
+
+        // Step 3: Click Continue with email button
+        WebElement continueBtn = driver.findElement(By.className("your-continue-class")); 
+        // <-- replace with actual class you mentioned earlier
+
+        continueBtn.click();
+
+        // Optional wait to observe result
+        Thread.sleep(5000);
+
+        // Close browser
+        driver.quit();
+    }
+}

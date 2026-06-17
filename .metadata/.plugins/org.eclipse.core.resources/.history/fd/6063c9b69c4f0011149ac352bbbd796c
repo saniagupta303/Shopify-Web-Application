@@ -1,0 +1,24 @@
+package base;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.openqa.selenium.WebDriver;
+import utils.DriverFactory;
+
+public class BaseTest {
+
+    protected WebDriver driver;
+
+    @BeforeEach
+    public void setup() {
+    	
+        driver = DriverFactory.initDriver();
+        driver.get("https://accounts.shopify.com/");
+    }
+
+    @AfterEach
+    public void tearDown() {
+    	
+        DriverFactory.quitDriver();
+    }
+}

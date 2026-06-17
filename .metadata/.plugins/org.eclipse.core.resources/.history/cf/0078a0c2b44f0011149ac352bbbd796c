@@ -1,0 +1,47 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.StorePage;
+import utils.DriverFactory;
+import utils.ScreenshotUtil;
+
+public class StoreTest {
+
+    WebDriver driver;
+    StorePage storePage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        storePage = new StorePage(driver);
+    }
+
+    @Test
+    public void openStoreTest() {
+
+        try {
+            storePage.openStore();
+
+            String url = storePage.getUrl();
+            System.out.println("Opened URL: " + url);
+
+            Assertions.assertTrue(url.contains("myshopify.com"));
+
+            ScreenshotUtil.capture(driver, "success_open_store");
+
+        } catch (Exception e) {
+
+            ScreenshotUtil.capture(driver, "failure_open_store");
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}

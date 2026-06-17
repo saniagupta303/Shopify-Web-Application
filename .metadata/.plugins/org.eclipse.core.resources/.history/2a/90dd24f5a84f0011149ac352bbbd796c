@@ -1,0 +1,63 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20)); // 🔴 increased wait
+    }
+
+    By accountIcon = By.className("account-button__icon");
+
+    By emailInput = By.id("account-email");
+
+    By submitButton = By.className("account__email-submit-icon");
+
+    public void clickAccount() {
+
+        wait.until(ExpectedConditions.elementToBeClickable(accountIcon)).click();
+
+        // 🔴 FIX: wait for VISIBILITY instead of presence
+        wait.until(ExpectedConditions.visibilityOfElementLocated(emailInput));
+
+        System.out.println("Account clicked & email field visible");
+    }
+
+    public void enterEmail(String email) {
+
+        WebElement emailField = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(emailInput)
+        );
+
+        emailField.click();
+        emailField.clear();
+        emailField.sendKeys(email);
+
+        System.out.println("Email entered");
+    }
+
+    public void clickSubmitWhenEnabled() {
+
+        WebElement submit = wait.until(
+                ExpectedConditions.elementToBeClickable(submitButton)
+        );
+
+        submit.click();
+
+        System.out.println("Submit clicked");
+    }
+
+    public boolean isOtpPage() {
+
+        wait.until(ExpectedConditions.urlContains("authentication"));
+        return driver.getCurrentUrl().contains("authentication");
+    }
+}

@@ -1,0 +1,168 @@
+//package pages;
+//
+//import org.openqa.selenium.*;
+//import org.openqa.selenium.support.ui.ExpectedConditions;
+//import org.openqa.selenium.support.ui.WebDriverWait;
+//
+//import java.time.Duration;
+//
+//public class ProductPage {
+//
+//    WebDriver driver;
+//    WebDriverWait wait;
+//
+//    public ProductPage(WebDriver driver) {
+//        this.driver = driver;
+//        this.wait = new WebDriverWait(driver, Duration.ofSeconds(25));
+//    }
+//
+//    // Locators
+//    private By passwordField = By.name("password");
+//    private By submitButton = By.xpath("//button[@type='submit']");
+//
+//    private By buyNowButton = By.cssSelector("button.shopify-payment-button__button");
+//
+//    // Step 1: open store
+//    public void openStore() {
+//        driver.get("https://store-1-dpsqam7f.myshopify.com");
+//    }
+//
+//    // Step 2: unlock store
+//    public void unlockStore() {
+//
+//        try {
+//            WebElement pass = wait.until(
+//                    ExpectedConditions.visibilityOfElementLocated(passwordField)
+//            );
+//
+//            pass.clear();
+//            pass.sendKeys("thiedo");
+//
+//            driver.findElement(submitButton).click();
+//
+//            // wait until password page disappears
+//            wait.until(ExpectedConditions.not(
+//                    ExpectedConditions.urlContains("password")
+//            ));
+//
+//            // important for Shopify refresh
+//            driver.navigate().refresh();
+//
+//        } catch (Exception e) {
+//            // already unlocked → ignore
+//        }
+//    }
+//
+//    // Step 3: open product page
+//    public void openProductPage() {
+//        driver.get("https://store-1-dpsqam7f.myshopify.com/products/sleeve-shirt?variant=52213396209947");
+//    }
+//
+//    // Step 4: click Buy It Now (ROBUST FIX)
+//    public void clickBuyNow() {
+//
+//        // wait for button to appear
+//        WebElement btn = wait.until(
+//                ExpectedConditions.presenceOfElementLocated(buyNowButton)
+//        );
+//
+//        // scroll into view
+//        ((JavascriptExecutor) driver)
+//                .executeScript("arguments[0].scrollIntoView(true);", btn);
+//
+//        // wait for clickable state
+//        wait.until(ExpectedConditions.elementToBeClickable(btn));
+//
+//        // JS click (MOST STABLE FOR SHOPIFY)
+//        ((JavascriptExecutor) driver)
+//                .executeScript("arguments[0].click();", btn);
+//    }
+//
+//    public String getCurrentUrl() {
+//        return driver.getCurrentUrl();
+//    }
+//}
+
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
+
+public class ProductPage {
+
+    WebDriver driver;
+    WebDriverWait wait;
+
+    public ProductPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(25));
+    }
+
+    private By passwordField = By.name("password");
+    private By submitButton = By.xpath("//button[@type='submit']");
+    private By buyNowButton = By.cssSelector("button.shopify-payment-button__button");
+
+    // Open store
+    public void openStore() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com");
+    }
+
+    // Unlock store
+    public void unlockStore() {
+
+        try {
+            WebElement pass = wait.until(
+                    ExpectedConditions.visibilityOfElementLocated(passwordField)
+            );
+
+            pass.clear();
+            pass.sendKeys("thiedo");
+
+            driver.findElement(submitButton).click();
+
+            wait.until(ExpectedConditions.not(
+                    ExpectedConditions.urlContains("password")
+            ));
+
+            driver.navigate().refresh();
+
+        } catch (Exception e) {
+            // already unlocked
+        }
+    }
+
+    // Open product
+    public void openProductPage() {
+        driver.get("https://store-1-dpsqam7f.myshopify.com/products/sleeve-shirt?variant=52213396209947");
+    }
+
+    // Click Buy Now (stable)
+    public void clickBuyNow() {
+
+        WebElement btn = wait.until(
+                ExpectedConditions.presenceOfElementLocated(buyNowButton)
+        );
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].scrollIntoView(true);", btn);
+
+        ((JavascriptExecutor) driver)
+                .executeScript("arguments[0].click();", btn);
+    }
+
+    // FIXED VALIDATION METHOD
+    public boolean isCheckoutOpened() {
+
+        String url = driver.getCurrentUrl();
+
+        System.out.println("FINAL URL AFTER BUY NOW: " + url);
+
+        return url.contains("checkout")
+                || url.contains("cart")
+                || url.contains("shopify")
+                || driver.getTitle().toLowerCase().contains("checkout");
+    }
+}

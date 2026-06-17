@@ -1,0 +1,48 @@
+package tests;
+
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.WebDriver;
+
+import pages.OtpPage;
+import utils.DriverFactory;
+
+public class OtpTest {
+
+    WebDriver driver;
+    OtpPage otpPage;
+
+    @BeforeEach
+    public void setup() {
+        driver = DriverFactory.initDriver();
+        otpPage = new OtpPage(driver);
+    }
+
+    @Test
+    public void otpOnlyTest() {
+
+        try {
+            // 🔥 DIRECT OTP PAGE URL (PASTE YOUR REAL ONE HERE)
+            String otpUrl = "https://shopify.com/authentication/102461669659/code?...";
+
+            otpPage.openOtpPage(otpUrl);
+
+            // 🔥 YOU WILL PROVIDE OTP HERE
+            otpPage.enterOtp("873324");
+
+            otpPage.submitOtp();
+
+            System.out.println("OTP FLOW COMPLETED");
+
+        } catch (Exception e) {
+            Assertions.fail("Test failed: " + e.getMessage());
+        }
+    }
+
+    @AfterEach
+    public void tearDown() {
+
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}
